@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>骑手取单 - 校园跑腿平台</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>骑手取单</h1>
+        <p>选择待接跑腿订单并接单</p>
+      </div>
+      <div class="account-panel">
+        <span id="currentUser">未登录</span>
+        <a id="loginLink" class="nav-link primary-link" href="/login.html?role=rider&next=/rider.html">登录</a>
+        <button id="logoutBtn" class="ghost hidden">退出</button>
+      </div>
+    </header>
+
+    <section id="riderAuth" class="auth-message">
+      <div class="panel">
+        <h2>请先登录骑手账号</h2>
+        <p>登录后可以查看待接订单和自己已接的订单。</p>
+        <a class="nav-link primary-link" href="/login.html?role=rider&next=/rider.html">去登录</a>
+      </div>
+    </section>
+
+    <main id="riderApp" class="merchant-shell hidden">
+      <section class="panel profile-panel">
+        <div class="section-title">
+          <h2>个人信息</h2>
+          <span>保存后订单会展示骑手手机号</span>
+        </div>
+        <div class="checkout-form form-grid">
+          <label>
+            <span>姓名</span>
+            <input id="profileName" placeholder="骑手姓名" />
+          </label>
+          <label>
+            <span>手机号</span>
+            <input id="profilePhone" placeholder="骑手手机号" />
+          </label>
+          <button id="saveProfileBtn" class="wide-field">保存个人信息</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-title">
+          <h2>订单列表</h2>
+          <span>待接订单和我已接订单</span>
+          <button id="refreshOrders" class="secondary">刷新</button>
+        </div>
+        <div id="riderOrders" class="orders"></div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast"></div>
+    <script src="/rider.js"></script>
+  </body>
+</html>

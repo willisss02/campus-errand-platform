@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>注册 - 校园跑腿平台</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="login-page">
+      <section class="login-panel">
+        <div class="login-head">
+          <h1>校园跑腿平台注册</h1>
+          <p>选择角色后创建对应账号</p>
+        </div>
+
+        <div class="role-tabs" aria-label="角色选择">
+          <button class="role-tab active" data-role="student" type="button">用户</button>
+          <button class="role-tab" data-role="rider" type="button">骑手</button>
+        </div>
+
+        <form id="registerForm" class="login-form">
+          <label>
+            <span>账号</span>
+            <input id="username" autocomplete="username" />
+          </label>
+          <label>
+            <span>密码</span>
+            <input id="password" type="password" autocomplete="new-password" />
+          </label>
+          <label>
+            <span>姓名</span>
+            <input id="name" autocomplete="name" placeholder="姓名" />
+          </label>
+          <label>
+            <span>手机号</span>
+            <input id="phone" autocomplete="tel" placeholder="手机号" />
+          </label>
+          <button type="submit">注册并进入</button>
+        </form>
+
+        <div class="auth-switch-note">
+          <span>已有账号？</span>
+          <a id="loginLink" href="/login.html?role=student&next=/">去登录</a>
+        </div>
+
+        <div class="login-hint" id="loginHint"></div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast"></div>
+    <script src="/register.js"></script>
+  </body>
+</html>

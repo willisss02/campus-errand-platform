@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>登录 - 校园跑腿平台</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="login-page">
+      <section class="login-panel">
+        <div class="login-head">
+          <h1>校园跑腿平台登录</h1>
+          <p>选择角色后进入对应服务入口</p>
+        </div>
+
+        <div class="role-tabs" aria-label="角色选择">
+          <button class="role-tab active" data-role="student" type="button">用户</button>
+          <button class="role-tab" data-role="rider" type="button">骑手</button>
+        </div>
+
+        <form id="loginForm" class="login-form">
+          <label>
+            <span>账号</span>
+            <input id="username" autocomplete="username" />
+          </label>
+          <label>
+            <span>密码</span>
+            <input id="password" type="password" autocomplete="current-password" />
+          </label>
+          <button type="submit">登录</button>
+        </form>
+
+        <div class="auth-switch-note">
+          <span>还没有账号？</span>
+          <a id="registerLink" href="/register.html?role=student&next=/">去注册</a>
+        </div>
+
+        <div class="login-hint" id="loginHint"></div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast"></div>
+    <script src="/login.js"></script>
+  </body>
+</html>

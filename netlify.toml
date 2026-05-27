@@ -1,0 +1,20 @@
+# Netlify 部署配置
+# 前端静态文件位于 public/ 目录
+# API 请求通过 redirect 代理到 Railway 后端
+
+[build]
+  publish = "public"
+
+# 将 /api/ 请求代理到 Railway 后端
+# ⚠️ 部署后请将下面的后端域名替换为你在 Railway 上获得的实际地址
+[[redirects]]
+  from = "/api/*"
+  to = "https://你的后端域名.up.railway.app/api/:splat"
+  status = 200
+  force = true
+
+# 其他路径回退到 index.html（支持多页面 SPA 式导航）
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>订单详情 - 校园跑腿平台</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>订单详情</h1>
+        <p>查看订单状态、任务地址、货品内容和金额</p>
+      </div>
+      <div class="account-panel">
+        <span id="currentUser">未登录</span>
+        <a class="nav-link" href="/">返回用户端</a>
+      </div>
+    </header>
+
+    <main class="detail-shell">
+      <section id="orderDetail" class="panel"></section>
+    </main>
+
+    <div id="toast" class="toast"></div>
+    <script src="/order.js"></script>
+  </body>
+</html>

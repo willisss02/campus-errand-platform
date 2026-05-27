@@ -1,0 +1,8 @@
+node_modules
+npm-debug.log
+.DS_Store
+.venv
+data/mysql-runtime
+data/mysql-files
+data/*.sock
+期末项目提交说明.pdf

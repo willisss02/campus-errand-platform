@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>校园跑腿平台</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>校园跑腿平台</h1>
+        <p>填写跑腿任务并提交订单</p>
+      </div>
+      <div class="account-panel">
+        <span id="currentUser">未登录</span>
+        <a id="loginLink" class="nav-link primary-link" href="/login.html?role=student&next=/">用户登录</a>
+        <button id="logoutBtn" class="ghost hidden">退出</button>
+      </div>
+    </header>
+
+    <section id="studentAuth" class="auth-message">
+      <div class="panel">
+        <h2>请先登录用户账号</h2>
+        <p>登录后可以发布跑腿订单，并查看自己的订单状态。</p>
+        <a class="nav-link primary-link" href="/login.html?role=student&next=/">去登录</a>
+      </div>
+    </section>
+
+    <nav id="studentTabs" class="student-tabs hidden" aria-label="用户页面导航">
+      <button class="student-tab active" data-view="orders">订单</button>
+      <button class="student-tab" data-view="mine">我的订单</button>
+      <button class="student-tab" data-view="profile">个人信息</button>
+    </nav>
+
+    <main id="ordersView" class="task-layout hidden">
+      <section class="panel task-form-panel">
+        <div class="section-title">
+          <h2>发布跑腿订单</h2>
+          <span>由用户填写任务内容</span>
+        </div>
+        <div class="checkout-form form-grid">
+          <label>
+            <span>类别</span>
+            <select id="category">
+              <option value="快递">快递</option>
+              <option value="代取外卖">代取外卖</option>
+              <option value="其他">其他</option>
+            </select>
+          </label>
+          <label>
+            <span>金额</span>
+            <input id="total" type="number" min="0.01" max="9999" step="0.01" placeholder="例如 5" />
+          </label>
+          <label class="wide-field">
+            <span>货品内容</span>
+            <textarea id="itemContent" rows="3" placeholder="例如 一个小号快递包裹、文件袋、临时物品"></textarea>
+          </label>
+          <label>
+            <span>取货地址</span>
+            <input id="pickupAddress" placeholder="例如 菜鸟驿站 3 号架" />
+          </label>
+          <label>
+            <span>送货地址</span>
+            <input id="deliveryAddress" placeholder="例如 5 栋 305" />
+          </label>
+          <label>
+            <span>联系人</span>
+            <input id="contactName" placeholder="联系人姓名" />
+          </label>
+          <label>
+            <span>手机号</span>
+            <input id="contactPhone" placeholder="手机号" />
+          </label>
+          <button id="submitOrderBtn" class="wide-field">提交订单</button>
+        </div>
+      </section>
+
+      <aside class="panel rule-panel">
+        <div class="section-title">
+          <h2>业务规则</h2>
+        </div>
+        <div class="rule-list">
+          <p>用户提交订单后，订单状态为待骑手接单。</p>
+          <p>骑手只能查看待接订单和自己已接订单。</p>
+          <p>骑手接单后，用户确认完成，订单状态变为已完成。</p>
+          <p>同一次网络重试不会重复生成订单。</p>
+          <p>待接单状态下，用户可以取消自己的订单。</p>
+        </div>
+      </aside>
+    </main>
+
+    <section id="mineView" class="orders-wrap hidden">
+      <div class="panel">
+        <div class="section-title">
+          <h2>我的订单</h2>
+          <button id="refreshStudentOrders" class="secondary">刷新</button>
+        </div>
+        <div id="studentOrders" class="orders"></div>
+      </div>
+    </section>
+
+    <section id="profileView" class="orders-wrap hidden">
+      <div class="panel profile-panel">
+        <div class="section-title">
+          <h2>个人信息</h2>
+          <span>保存后用于账号展示</span>
+        </div>
+        <div class="checkout-form form-grid">
+          <label>
+            <span>姓名</span>
+            <input id="profileName" placeholder="姓名" />
+          </label>
+          <label>
+            <span>手机号</span>
+            <input id="profilePhone" placeholder="手机号" />
+          </label>
+          <button id="saveProfileBtn" class="wide-field">保存个人信息</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="toast" class="toast"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
