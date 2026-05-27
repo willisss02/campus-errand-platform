@@ -9,7 +9,7 @@
 # ⚠️ 部署后请将下面的后端域名替换为你在 Railway 上获得的实际地址
 [[redirects]]
   from = "/api/*"
-  to = "https://你的后端域名.up.railway.app/api/:splat"
+  to = "https://campus-errand-platform-production.up.railway.app/api/:splat"
   status = 200
   force = true
 
